@@ -44,7 +44,7 @@ void UARTCommunication_OnCommand(LabCommand command)
         uint32_t sample;
         if (ReadSensor(&sample) == HAL_OK) {
             packet_length = (uint16_t)snprintf(packet, sizeof(packet),
-                                               "!ADC=%lu#", (unsigned long)sample);
+                                               "!ADC=%lu#\r\n", (unsigned long)sample);
             SendPacket();
             state = WAIT_ACK;
         }
